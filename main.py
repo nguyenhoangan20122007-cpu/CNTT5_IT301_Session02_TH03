@@ -1,10 +1,7 @@
-"""Chương trình menu dòng lệnh quầy check-in Vietjet. Chạy: python main.py"""
 from check_in import (make_passengers, format_passenger, normalize_code, parse_count, first_k, last_k,
                       find_linear, find_early_stop, check_in, baggage_stats, BAGGAGE_LIMIT)
 
-
 def show_menu():
-    """Có sẵn. In menu chính."""
     print()
     print("===== VIETJET VJ123 - QUẦY CHECK-IN =====")
     print("1. Xem danh sách hành khách")
@@ -15,13 +12,11 @@ def show_menu():
 
 
 def print_list(passengers):
-    """In mỗi hành khách một dòng "<số thứ tự>. <thông tin>"."""
     for position, passenger in enumerate(passengers, start=1):
         print(f"{position}. {format_passenger(passenger)}")
 
 
 def view_menu(passengers):
-    """Chức năng 1, menu phụ: 1 toàn bộ, 2 k người đầu, 3 k người cuối (hỏi k)."""
     print("1. Toàn bộ  2. k người đầu  3. k người cuối")
     choice = input("Chọn cách xem: ").strip()
     if choice == "1":
@@ -42,7 +37,6 @@ def view_menu(passengers):
 
 
 def checkin_menu(passengers):
-    """Chức năng 2: hỏi mã, họ tên, hành lý; in vị trí trong danh sách hoặc "Lỗi: <thông báo>"."""
     code_text = input("Mã đặt chỗ: ")
     name = input("Họ tên: ")
     kg_text = input("Hành lý ký gửi (kg): ")
@@ -56,7 +50,6 @@ def checkin_menu(passengers):
 
 
 def find_menu(passengers):
-    """Chức năng 3, menu phụ: 1 tìm tuần tự, 2 tìm có dừng sớm; in kết quả kèm số lần so sánh."""
     print("1. Tìm tuần tự  2. Tìm có dừng sớm")
     choice = input("Chọn cách tìm: ").strip()
     if choice == "1":
@@ -78,7 +71,6 @@ def find_menu(passengers):
 
 
 def main():
-    """Vòng lặp menu: đọc lựa chọn 1-5; lựa chọn sai in thông báo và hỏi lại."""
     passengers = make_passengers()
     while True:
         show_menu()
