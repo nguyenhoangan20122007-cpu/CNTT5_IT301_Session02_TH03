@@ -1,16 +1,9 @@
-"""Tự kiểm tra bài làm. Chạy trong thư mục của bài: python kiem_tra.py
-
-Các mục đầu kiểm tra hàm nghiệp vụ; mục cuối chạy main.py, tự gõ lần lượt các phím trong KEYS
-(cuối tệp) và kiểm tra các dòng thông báo bắt buộc xuất hiện đúng thứ tự. Không sửa tệp này.
-"""
 import os as _os
 import subprocess as _sp
 import sys as _sys
 import threading as _threading
 
-
 def run_limited(task, seconds, message):
-    """Chạy task tối đa seconds giây; quá giờ thì mục kiểm tra CHƯA ĐẠT với lời nhắn message."""
     box, errors = [], []
 
     def target():
@@ -29,7 +22,6 @@ def run_limited(task, seconds, message):
 
 
 def run_cli(seconds=10):
-    """Chạy python main.py, tự gõ các phím trong KEYS (mỗi dòng một lần Enter); trả về toàn bộ chữ in ra."""
     keys = "\n".join(KEYS) + "\n"
     env = dict(_os.environ, PYTHONIOENCODING="utf-8")
     try:
@@ -44,7 +36,6 @@ def run_cli(seconds=10):
 
 
 def appear_in_order(out, lines):
-    """Mỗi dòng trong lines phải xuất hiện trong out, theo đúng thứ tự."""
     pos = 0
     for line in lines:
         k = out.find(line, pos)
@@ -148,7 +139,6 @@ CHECKS = [
 ]
 
 
-# Các phím mục cuối tự gõ vào main.py, theo thứ tự (chuỗi rỗng là bấm Enter không nhập gì).
 KEYS = [
     '1',
     '2',
