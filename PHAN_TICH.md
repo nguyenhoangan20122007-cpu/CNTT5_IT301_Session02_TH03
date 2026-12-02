@@ -1,50 +1,50 @@
-# Phân tích và thiết kế Vietjet Check-in CLI
+Danh sách hành khách của chuyến VJ123 được xếp tăng dần theo mã đặt chỗ. Mỗi hành khách được lưu dưới dạng [mã đặt chỗ, họ tên, hành lý ký gửi (kg)]. Khi khởi động, chương trình gọi make_passengers() để lấy bản sao danh sách sáu hành khách mẫu.
 
-Mỗi hành khách của chuyến VJ123 được lưu dưới dạng `[mã đặt chỗ, họ tên, hành lý ký gửi (kg)]`. Chương trình gọi `make_passengers()` một lần khi mở quầy để lấy bản sao danh sách sáu khách mẫu. Các mã đặt chỗ là duy nhất và danh sách luôn tăng dần theo mã.
+Chức năng 1 – Xem danh sách
 
-## Đầu vào và đầu ra
+Người dùng chọn xem toàn bộ, xem k người đầu hoặc xem k người cuối. Với hai lựa chọn sau, chương trình yêu cầu nhập k. Danh sách được in theo thứ tự mã đặt chỗ và đánh số từ 1. Khi xem toàn bộ, chương trình in thêm dòng Tổng: <n> hành khách. Nếu k lớn hơn số khách hiện có, chương trình in tất cả. Nếu k không phải số nguyên dương, chương trình in Lỗi: Số hành khách phải là số nguyên dương.
 
-| Chức năng | Đầu vào | Đầu ra và trường hợp biên |
-| --- | --- | --- |
-| 1. Xem danh sách | Chọn `1` xem toàn bộ, `2` xem k người đầu hoặc `3` xem k người cuối. Nhập k cho lựa chọn `2` hoặc `3`. | In danh sách được chọn, đánh số từ 1 và giữ nguyên thứ tự. Chế độ xem toàn bộ in thêm `Tổng: <n> hành khách`. Nếu k lớn hơn n thì in toàn bộ. Nếu k không phải số nguyên dương, in `Lỗi: Số hành khách phải là số nguyên dương`. |
-| 2. Check-in | Nhập mã đặt chỗ, họ tên và số kg hành lý. | Bỏ khoảng trắng hai đầu của mã và họ tên, đổi mã thành chữ hoa. Chèn khách đúng thứ tự và in `Đã check-in <mã> ở vị trí <i>/<n>.` với i tính từ 1 và n là số khách sau khi chèn. Mã nhỏ nhất vào đầu, mã lớn nhất vào cuối. Các lỗi được liệt kê bên dưới. |
-| 3. Tra cứu | Chọn `1` tìm tuần tự hoặc `2` tìm có dừng sớm, rồi nhập mã đặt chỗ. | In tên cách tìm và thông tin khách hoặc `không có <mã>`, kèm `(so sánh <số lần> mã).` Với mã sai định dạng, in `Lỗi: Mã đặt chỗ phải gồm 2 chữ cái và 3 chữ số`. |
-| 4. Thống kê hành lý | Chọn `4` ở menu chính. | In `Tổng hành lý: <tổng> kg. Vượt 20 kg: <số khách> hành khách.` Dữ liệu mẫu cho tổng 97 kg và 2 khách vượt 20 kg. Hành lý đúng 20 kg chỉ được cộng vào tổng. Danh sách rỗng cho tổng và số khách vượt ngưỡng đều bằng 0. |
-| 5. Thoát | Chọn `5` ở menu chính. | In `Đóng quầy check-in. Chúc chuyến bay tốt đẹp!` rồi kết thúc chương trình. |
+Chức năng 2 – Check-in hành khách
 
-Thông báo lỗi check-in, với danh sách giữ nguyên trong mọi trường hợp:
+Người dùng nhập mã đặt chỗ, họ tên và số kg hành lý ký gửi. Chương trình bỏ khoảng trắng ở hai đầu mã và họ tên, đồng thời chuyển mã sang chữ in hoa. Nếu dữ liệu hợp lệ, chương trình chèn khách trước mã đầu tiên lớn hơn mã mới. Nếu mã nhỏ hơn mọi mã hiện có thì chèn ở vị trí 1. Nếu mã lớn hơn mọi mã hiện có thì chèn vào cuối. Kết quả được in theo mẫu Đã check-in <mã> ở vị trí <i>/<n>. Trong đó i tính từ 1 và n là số khách sau khi chèn.
 
-- Mã sai định dạng, chẳng hạn `A1234` hoặc `AB12` → `Lỗi: Mã đặt chỗ phải gồm 2 chữ cái và 3 chữ số`.
-- Mã đã check-in, kể cả khi gõ thường → `Lỗi: Mã đặt chỗ <MÃ> đã check-in`.
-- Họ tên rỗng hoặc chỉ có khoảng trắng → `Lỗi: Họ tên không được để trống`.
-- Hành lý không phải số nguyên hoặc nằm ngoài đoạn từ 0 đến 40 → `Lỗi: Hành lý phải là số nguyên từ 0 đến 40 kg`. Hai giá trị 0 và 40 đều hợp lệ.
+Nếu mã sai định dạng, chẳng hạn A1234 hoặc AB12, chương trình in Lỗi: Mã đặt chỗ phải gồm 2 chữ cái và 3 chữ số.
+Nếu mã đã tồn tại, chương trình in Lỗi: Mã đặt chỗ <MÃ> đã check-in.
+Nếu họ tên trống hoặc chỉ chứa khoảng trắng, chương trình in Lỗi: Họ tên không được để trống.
+Nếu hành lý không phải số nguyên hoặc nằm ngoài khoảng từ 0 đến 40, chương trình in Lỗi: Hành lý phải là số nguyên từ 0 đến 40 kg. Hai giá trị 0 và 40 đều hợp lệ.
+Danh sách giữ nguyên trong mọi trường hợp trên.
 
-Khi nhập sai menu phụ, chương trình in `Lựa chọn không hợp lệ.` Khi nhập sai menu chính, chương trình in `Lựa chọn không hợp lệ, vui lòng nhập số từ 1 đến 5.`
+Chức năng 3 – Tra cứu mã đặt chỗ
 
-## Luồng chương trình
+Người dùng chọn tìm tuần tự hoặc tìm có dừng sớm rồi nhập mã đặt chỗ. Chương trình chuẩn hóa mã và kiểm tra định dạng trước khi tìm. Nếu mã sai định dạng, chương trình in Lỗi: Mã đặt chỗ phải gồm 2 chữ cái và 3 chữ số. Với mã hợp lệ, chương trình in thông tin hành khách hoặc không có <mã>, kèm số lần so sánh mã. Mỗi hành khách được xét tính là một lần so sánh.
 
-1. Khởi tạo danh sách mẫu và hiển thị menu chính.
-2. Đọc lựa chọn. Với chức năng xem hoặc tra cứu, đọc thêm lựa chọn ở menu phụ. Với chức năng check-in, đọc đủ ba trường. Với thống kê, duyệt danh sách hiện tại.
-3. Các hàm trong `check_in.py` nhận dữ liệu qua tham số, trả kết quả hoặc báo `ValueError`. `main.py` đảm nhiệm việc nhập, in kết quả và hiển thị lỗi.
-4. Sau mỗi thao tác hoặc lỗi nhập liệu, quay lại menu chính. Khi chọn `5`, in lời chào và thoát vòng lặp.
+Chức năng 4 – Thống kê hành lý
 
-## Số lần so sánh khi tra cứu
+Người dùng chọn mục 4 ở menu chính. Chương trình in tổng số kg hành lý và số hành khách mang hơn 20 kg. Với dữ liệu mẫu, kết quả là Tổng hành lý: 97 kg. Vượt 20 kg: 2 hành khách. Hành lý đúng 20 kg được cộng vào tổng nhưng không tính vào số khách vượt ngưỡng. Nếu danh sách rỗng, cả hai kết quả đều bằng 0.
 
-Thứ tự mã mẫu là `AB123`, `BK207`, `CK310`, `DN452`, `HV518`, `QT609`. Mỗi bản ghi được xét tính là một lần so sánh mã, kể cả bản ghi làm cách tìm dừng sớm.
+Chức năng 5 – Thoát
 
-| Mã cần tìm | Kết quả | Tuần tự | Dừng sớm | Tiết kiệm | Điểm dừng của cách tìm có dừng sớm |
-| --- | --- | ---: | ---: | ---: | --- |
-| `DN452` | Có ở vị trí 4 | 4 | 4 | 0 | Gặp chính mã `DN452`. |
-| `CA000` | Không có | 6 | 3 | 3 | `CK310` lớn hơn `CA000`. |
-| `AA000` | Không có | 6 | 1 | 5 | `AB123` lớn hơn `AA000`. |
-| `ZZ999` | Không có | 6 | 6 | 0 | Duyệt hết vì mọi mã đều nhỏ hơn `ZZ999`. |
+Khi người dùng chọn mục 5, chương trình in Đóng quầy check-in. Chúc chuyến bay tốt đẹp! rồi kết thúc.
 
-Dừng sớm tiết kiệm bước khi mã cần tìm vắng mặt và chương trình gặp một mã lớn hơn trước phần tử cuối. Khi tìm thấy mã, cả hai cách đều dừng ở vị trí của mã đó. Khi điểm dừng là phần tử cuối hoặc mã cần tìm lớn hơn mọi mã trong danh sách, cả hai cách đều xét n phần tử. Thời gian xấu nhất của mỗi cách là **O(n)**, bộ nhớ phụ **O(1)**.
+Xử lý lựa chọn menu sai
 
-## Chi phí check-in và thống kê
+Nếu người dùng nhập sai ở menu phụ, chương trình in Lựa chọn không hợp lệ. Nếu nhập sai ở menu chính, chương trình in Lựa chọn không hợp lệ, vui lòng nhập số từ 1 đến 5. Sau khi báo lỗi, chương trình hiển thị lại menu chính.
 
-- **Tìm vị trí chèn.** Duyệt từ đầu đến khi gặp mã trùng, gặp mã lớn hơn hoặc hết danh sách. Nếu chèn ở chỉ số j tính từ 0, bước tìm xét j + 1 mã khi j < n, hoặc n mã khi chèn cuối. Thời gian tìm xấu nhất là **O(n)**.
-- **Chèn vào list.** Với n khách trước khi thêm, chèn tại chỉ số j phải dịch n − j phần tử sang phải. Chèn đầu dịch n phần tử, chèn cuối dịch 0 phần tử. Nếu list hết chỗ, Python có thể phải cấp phát lại vùng chứa. Toàn bộ thao tác check-in có thời gian xấu nhất là **O(n)**.
-- **Thống kê hành lý.** Duyệt một lượt, cộng số kg vào biến tổng và tăng biến đếm khi số kg lớn hơn 20. Hai biến tích lũy và số biến tạm giữ nguyên về số lượng khi n tăng. Hàm không tạo danh sách phụ, sử dụng **O(1)** bộ nhớ phụ và **O(n)** thời gian.
+Luồng chương trình
 
-Chạy chương trình bằng `python main.py` và tự kiểm tra bằng `python kiem_tra.py`.
+Khởi tạo danh sách mẫu rồi hiển thị menu chính. Đọc lựa chọn và hỏi thêm dữ liệu theo chức năng. Các hàm trong check_in.py nhận dữ liệu qua tham số và trả kết quả hoặc báo ValueError. main.py nhận dữ liệu từ bàn phím, gọi hàm nghiệp vụ rồi in kết quả hoặc thông báo lỗi. Sau mỗi thao tác, chương trình quay lại menu chính cho đến khi người dùng chọn thoát.
+
+So sánh hai cách tìm trên sáu hành khách mẫu
+
+DN452 có ở vị trí 4. Tìm tuần tự xét 4 mã, tìm có dừng sớm xét 4 mã, tiết kiệm 0 lần.
+CA000 không có trong danh sách. Tìm tuần tự xét 6 mã, tìm có dừng sớm xét 3 mã và dừng ở CK310, tiết kiệm 3 lần.
+AA000 không có trong danh sách. Tìm tuần tự xét 6 mã, tìm có dừng sớm xét 1 mã và dừng ở AB123, tiết kiệm 5 lần.
+ZZ999 không có trong danh sách. Cả hai cách đều xét 6 mã, tiết kiệm 0 lần.
+
+Dừng sớm có lợi khi mã cần tìm không tồn tại và chương trình gặp mã lớn hơn trước phần tử cuối. Khi tìm thấy mã, hai cách đều dừng ở vị trí của mã đó. Khi mã cần tìm lớn hơn tất cả các mã trong danh sách, hoặc mã lớn hơn đầu tiên nằm ở cuối, cả hai cách đều phải xét hết danh sách. Thời gian xấu nhất của mỗi cách là O(n), với bộ nhớ phụ O(1).
+
+Chi phí check-in và thống kê
+
+Với n là số khách trước khi thêm và j là chỉ số chèn tính từ 0, bước tìm vị trí xét j + 1 mã nếu chèn trước một phần tử hiện có, hoặc n mã nếu chèn cuối. Bước chèn phải dịch n − j phần tử sang phải. Chèn đầu phải dịch n phần tử, còn chèn cuối không phải dịch phần tử nào. Python có thể cần cấp phát lại vùng chứa nếu list hết chỗ. Toàn bộ thao tác check-in có thời gian xấu nhất là O(n).
+
+Thống kê hành lý duyệt danh sách một lần. Mỗi lượt, chương trình cộng số kg vào biến tổng và tăng biến đếm nếu hành lý vượt 20 kg. Số biến sử dụng không tăng theo số khách và chương trình không tạo danh sách phụ. Vì vậy, thống kê có thời gian O(n) và bộ nhớ phụ O(1).
